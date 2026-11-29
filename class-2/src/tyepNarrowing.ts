@@ -46,3 +46,52 @@ function isChaiOrder(obj: any): obj is ChaiOrder{
         typeof obj.sugar === "number"
     )
 }
+
+function serverOrder(item: ChaiOrder | string) {
+    if ( isChaiOrder(item) ){
+        return `Serving ${item.type} chai with ${item.sugar} sugar.`
+    }
+    return `Serving Custom chai: ${item}`
+}
+
+type MasalaChai = {
+    type: "masala";
+    spiceLevel: number
+}
+type GingerCHai = {
+    type: "ginger";
+    amount: number
+}
+type elachiChai = {
+    type: "elachi";
+    aroma: number
+}
+
+type Chai = MasalaChai | GingerCHai | elachiChai;
+function MakeChai(order: Chai){
+    switch(order.type){
+        case "masala":
+            return `Masala CHai`;
+            break;
+        case "ginger":
+            return `ginger CHai`;
+            break;
+        case "elachi":
+            return `elachi CHai`;
+            break;
+        default:
+            break;
+    }
+}
+
+function brew(order: MasalaChai| GingerCHai){
+    if ( "spicelevel" in order){
+        //
+    }
+}
+function isStringArray(arr: unknown): arr is string[]{
+    return (
+        Array.isArray(arr) &&
+        arr.every(item => typeof item === "string")
+    )
+}
